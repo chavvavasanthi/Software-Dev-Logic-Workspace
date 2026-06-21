@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Software Dev Simple Logic</title>
+    <style>
+        /* CSS: Simple border box design and text spacing */
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background: #fafafa; }
+        .app-box { background: white; padding: 25px; width: 300px; margin: auto; border: 1px solid #ccc; border-radius: 8px; text-align: left; }
+        input, button { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; border: none; cursor: pointer; font-weight: bold; }
+        #outputArea { margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>Core Logic Application Workspace</h2>
+    <p>Written from scratch using fundamental web programming attributes.</p>
+
+    <div class="app-box">
+        <label>Your Name:</label>
+        <input type="text" id="nameInput" placeholder="Ex: Rahul">
+
+        <label>Birth Year:</label>
+        <input type="number" id="yearInput" placeholder="Ex: 2005">
+
+        <button onclick="executeLogicNow()">Run Project Logic</button>
+
+        <div id="outputArea"></div>
+    </div>
+
+    <script>
+        function executeLogicNow() {
+            // TASK 2: Capturing text inputs into execution storage variables
+            let name = document.getElementById("nameInput").value;
+            let yearStr = document.getElementById("yearInput").value;
+            let screenView = document.getElementById("outputArea");
+
+            // TASK 2 (Validation Check): Alert error message if any input box is blank
+            if (name.trim() === "" || yearStr.trim() === "") {
+                screenView.innerHTML = "<span style='color:red;'>⚠️ Please fill both inputs!</span>";
+                return; // Stops running functions further
+            }
+
+            // TASK 3: Simple Math Calculation logic block (Finding the relative age parameter)
+            let currentYear = 2026;
+            let ageValue = currentYear - Number(yearStr);
+
+            // TASK 3: Dynamic conditional flows to filter pass/fail output variations
+            if (ageValue >= 18) {
+                screenView.innerHTML = "<span style='color:green;'>Hi " + name + ", age is " + ageValue + ". Eligible to Vote! 🗳️</span>";
+            } else {
+                let waitTime = 18 - ageValue; // Subtraction math steps metrics
+                screenView.innerHTML = "<span style='color:blue;'>Hi " + name + ", age is " + ageValue + ". You are a Minor. Wait " + waitTime + " years. ⏳</span>";
+            }
+        }
+    </script>
+
+</body>
+</html>
